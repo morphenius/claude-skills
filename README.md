@@ -19,6 +19,8 @@ Then invoke it as **`/duet <task or PR>`**. Installed from a plugin it is formal
 named `duet:duet` (plugin name, then skill name), and that fully-qualified form
 works too — but plain `/duet` routes to it.
 
+To add `save-convo` as well: `/plugin install save-convo@morphenius`, then invoke **`/save-convo`**.
+
 ## Updating
 
 Installed plugins are **copied into a cache and pinned to a git commit**, so
@@ -39,6 +41,7 @@ pulling from a local clone.
 | Plugin | What it does |
 | ------ | ------------ |
 | `duet` | `/duet <task or PR>` — Claude designs and reviews, Codex implements, hands-off until they agree |
+| `save-convo` | `/save-convo` — save a session as a cleaned conversation log (reasoning kept, tool output stripped); can reconstruct a prior session from its JSONL |
 
 ### duet
 
@@ -109,6 +112,30 @@ access (implementation needs `gh`, `git fetch`, package installs). Duet escalate
 `--dangerously-bypass-approvals-and-sandbox` only if a turn genuinely can't proceed
 without it, and only after telling you why.
 
+### save-convo
+
+Save a working session as a readable conversation log — the real back-and-forth,
+with the reasoning, decisions, and pushback kept, and the tool output stripped out.
+Not a raw transcript and not a status summary: a record you (or a teammate, or a
+later session) can skim to see what happened and *why*.
+
+It can save the current session, or reconstruct an earlier one from its Claude Code
+JSONL using two bundled helpers (`find-convo.sh` to locate it, `parse-convo.py` to
+turn it into clean dialogue). Logs are written to `conversations/` in the project by
+default.
+
+Adapted from **Rhizeme's** `rz:save-convo` skill at Softmax — faithful to her method,
+generalized to any project. If you want the distilled *why* rather than the full
+record, that is a separate companion skill (`decision-journal`).
+
+**Install**
+
+```
+/plugin install save-convo@morphenius
+```
+
+Then invoke **`/save-convo`**.
+
 ## Layout
 
 ```
@@ -117,6 +144,11 @@ duet/
   .claude-plugin/plugin.json       the plugin manifest
   skills/duet/SKILL.md             the skill core (model table, the loop, budgets)
   skills/duet/references/          protocol, preflight, PR-review, multi-part
+save-convo/
+  .claude-plugin/plugin.json       the plugin manifest
+  skills/save-convo/SKILL.md       the skill
+  skills/save-convo/find-convo.sh  helper: locate a session JSONL
+  skills/save-convo/parse-convo.py helper: JSONL -> clean dialogue
 ```
 
 Adding another plugin means a new top-level directory plus one entry in

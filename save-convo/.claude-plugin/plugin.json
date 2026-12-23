@@ -1,0 +1,11 @@
+{
+  "name": "save-convo",
+  "description": "Save a working session as a cleaned conversation log: the real back-and-forth with reasoning and decisions kept and tool output redacted, as markdown. Can also reconstruct a prior session from its Claude Code JSONL. Adapted from Rhizeme's rz:save-convo (Softmax).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Michael Smith",
+    "url": "https://github.com/morphenius"
+  },
+  "homepage": "https://github.com/morphenius/claude-skills",
+  "repository": "https://github.com/morphenius/claude-skills"
+}
