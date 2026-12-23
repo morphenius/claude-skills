@@ -11,10 +11,15 @@ goal is a record a future reader (you, a teammate, or a later session) can skim
 to understand what happened and *why* — not a raw transcript, and not a status
 summary.
 
-*(Adapted from Rhizeme's `rz:save-convo` skill at Softmax — faithful to her
-method, generalized to any project. If you also want the distilled reasoning-only
-narrative rather than the full record, see the `decision-journal` skill, which is
-its complement.)*
+*(Adapted from Rhizeme's `rz:save-convo` skill at Softmax — faithful to her method, generalized to any project.)*
+
+## Sibling skill: `decision-journal`
+
+This skill and `decision-journal` are **independent but paired**. This one produces the *faithful
+record* — the real back-and-forth, tool noise stripped. `decision-journal` produces the *distilled
+why* — just the forks and the reasons, reorganized. If, partway in, you realize the user's real need
+is the reasoning rather than the full transcript (or the reverse), **say so and suggest switching to
+the other.** Use the one that serves the purpose, not the one that happened to be typed.
 
 ## Saving a previous session from JSONL
 
