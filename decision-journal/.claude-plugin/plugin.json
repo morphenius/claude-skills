@@ -1,0 +1,11 @@
+{
+  "name": "decision-journal",
+  "description": "Write a compact narrative handoff that captures the reasoning behind a piece of work \u2014 the options weighed, the dead ends and reversals, and WHY each choice landed where it did \u2014 so a future agent, another model, or a teammate inherits the thinking, not just the conclusions. Not a status summary and not a transcript. Companion to save-convo (Softmax lineage).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Michael Smith",
+    "url": "https://github.com/morphenius"
+  },
+  "homepage": "https://github.com/morphenius/claude-skills",
+  "repository": "https://github.com/morphenius/claude-skills"
+}

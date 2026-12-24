@@ -20,6 +20,7 @@ named `duet:duet` (plugin name, then skill name), and that fully-qualified form
 works too — but plain `/duet` routes to it.
 
 To add `save-convo` as well: `/plugin install save-convo@morphenius`, then invoke **`/save-convo`**.
+To add `decision-journal`: `/plugin install decision-journal@morphenius`, then invoke **`/decision-journal`**.
 
 ## Updating
 
@@ -42,6 +43,7 @@ pulling from a local clone.
 | ------ | ------------ |
 | `duet` | `/duet <task or PR>` — Claude designs and reviews, Codex implements, hands-off until they agree |
 | `save-convo` | `/save-convo` — save a session as a cleaned conversation log (reasoning kept, tool output stripped); can reconstruct a prior session from its JSONL |
+| `decision-journal` | `/decision-journal` — a compact narrative handoff of the *reasoning*: forks weighed, dead ends, and why each choice landed where it did |
 
 ### duet
 
@@ -136,6 +138,30 @@ record, that is a separate companion skill (`decision-journal`).
 
 Then invoke **`/save-convo`**.
 
+### decision-journal
+
+A **decision journal** is the *why*, distilled. Where `save-convo` keeps the faithful
+back-and-forth, this one throws away the blow-by-blow and keeps the reasoning: the real
+decision points, the options that were on the table, the dead ends and reversals, and
+what tipped each call — written so a fresh agent or teammate inherits the *thinking*, not
+just a list of conclusions they'd otherwise treat as gospel.
+
+Not a status report and not a transcript. It bundles the same two session-reconstruction
+helpers as `save-convo`, plus an `EXAMPLE.md` — a real multi-session design handoff — as
+the gold standard for shape and depth.
+
+`save-convo` and `decision-journal` are **independent but paired**: one captures the
+record, the other the reasoning. Each points at the other, so whichever you invoke can
+suggest a swap if it's the better fit for what you actually need.
+
+**Install**
+
+```
+/plugin install decision-journal@morphenius
+```
+
+Then invoke **`/decision-journal`**.
+
 ## Layout
 
 ```
@@ -149,6 +175,12 @@ save-convo/
   skills/save-convo/SKILL.md       the skill
   skills/save-convo/find-convo.sh  helper: locate a session JSONL
   skills/save-convo/parse-convo.py helper: JSONL -> clean dialogue
+decision-journal/
+  .claude-plugin/plugin.json       the plugin manifest
+  skills/decision-journal/SKILL.md     the skill
+  skills/decision-journal/EXAMPLE.md   a real multi-session design handoff (gold standard)
+  skills/decision-journal/find-convo.sh  helper: locate a session JSONL
+  skills/decision-journal/parse-convo.py helper: JSONL -> clean dialogue
 ```
 
 Adding another plugin means a new top-level directory plus one entry in
